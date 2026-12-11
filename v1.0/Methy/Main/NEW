@@ -1,0 +1,183 @@
+=======
+Changes
+=======
+
+=============================================================================
+
+ ###       ###    ########       #########       ########        ########
+   ##     ##     ##      ##             ##      ##      ##      ##      ##
+    ##   ##      ##      ##             ##      ##      ##      ##      ##
+     ## ##       ##      ##             ##      ##      ##      ##      ##
+      ##          ########   ##         ##  ##   ########   ##   ########
+
+=============================================================================
+Noteworthy changes in release 0.7.0.0 (Jun 27, 2018)
+-----------------------------------------------------
+ * Increase the mutation site of the detection
+
+
+
+=============================================================================
+
+ ###       ###    ########       #########       ########        ########
+   ##     ##     ##      ##      ##             ##      ##      ##      ##
+    ##   ##      ##      ##      #########      ##      ##      ##      ##
+     ## ##       ##      ##      ##     ##      ##      ##      ##      ##
+      ##          ########   ##  #########  ##   ########   ##   ########
+
+=============================================================================
+Noteworthy changes in release 0.6.0.0 (April 26, 2018)
+-----------------------------------------------------
+ * Detect different gene fusion and calculate the break-point automatically
+
+
+
+=============================================================================
+
+ ###       ###    ########       #########      ##########       ########
+   ##     ##     ##      ##      ##                     ##      ##      ##
+    ##   ##      ##      ##      #########      ##########      ##      ##
+     ## ##       ##      ##             ##              ##      ##      ##
+      ##          ########   ##  #########  ##  ##########  ##   ########
+
+=============================================================================
+Noteworthy changes in release 0.5.3.0 (April 11, 2018)
+-----------------------------------------------------
+ * Fix the issue where the mnp calling does not work well
+
+
+ * Support the complex variants calling
+
+
+ * Testing report is output in docx format instead of pdf
+
+
+ * Modify the filter condition of Fusion detection
+
+
+
+=============================================================================
+
+ ###       ###    ########       #########      ##########       ########
+   ##     ##     ##      ##      ##                     ##      ##      ##
+    ##   ##      ##      ##      #########      ##########      ##      ##
+     ## ##       ##      ##             ##      ##              ##      ##
+      ##          ########   ##  #########  ##  ##########  ##   ########
+
+=============================================================================
+Noteworthy changes in release 0.5.2.0 (April 4, 2018)
+----------------------------------------------------
+ * Modify the /home/user/script/PanCancerMeth_0.5.2.0/lib path in the Sep_Align_ForFusion.py script.
+
+
+ * In the summary module, we add mean_ontarget_reads to compute and generate scripts for machine learning data.
+       get_mean_ontargetreads.R : For calculating mean_ontarget_reads.
+       Conversion_probe_format.pl : Generate specific format data for machine learning.
+
+
+ * The new "-t" parameter is added to manually enter the sequencing time for users.
+
+
+ * In the last column of Probe_infomation.txt, the location of ontarget_reads is added.
+
+
+
+=============================================================================
+
+ ###       ###    ########       #########         ###          ########
+   ##     ##     ##      ##      ##              ## ##         ##      ##
+    ##   ##      ##      ##      #########          ##         ##      ##
+     ## ##       ##      ##             ##          ##         ##      ##
+      ##          ########   ##  #########  ##   #######   ##   ########
+
+=============================================================================
+Noteworthy changes in release 0.5.1.0 (April 4, 2018)
+-----------------------------------------------------------------------------
+ * Modified the /home/user/script/PanCancerMeth_0.5.1.0/lib path in the Sep_Align_ForFusion.py script.
+
+
+ * In the summary module, we add mean_ontarget_reads to compute and generate scripts for machine learning data.
+       get_mean_ontargetreads.R : For calculating mean_ontarget_reads.
+       Conversion_probe_format.pl : Generate specific format data for machine learning.
+
+
+ * The steps to get the Sequence time of the fastq name are added to the probe module.
+
+
+ * In the last column of Probe_infomation.txt, the location of ontarget_reads is added.
+-----------------------------------------------------------------------------
+
+
+
+=============================================================================
+
+ ###       ###    ########       #########       ########        ########
+   ##     ##     ##      ##      ##             ##      ##      ##      ##
+    ##   ##      ##      ##      #########      ##      ##      ##      ##
+     ## ##       ##      ##             ##      ##      ##      ##      ##
+      ##          ########   ##  #########  ##   ########   ##   ########  
+
+=============================================================================
+Noteworthy changes in release 0.5.0.0 (March 15, 2018)
+-----------------------------------------------------
+ * Delete parameter "-f" and parameter "-ub"
+
+
+ * It's not necessary to modify the file ToolsCfg.pm
+
+
+ * It's not necessary to modify the file probe.bed
+
+
+ * It's not necessary to modify the file change_header.pl
+
+
+ * It's not necessary to modify the file Sample_name.bed
+
+
+ * Users should modify the file Probe-information.txt in bed directory. The 
+   formate of Probe-information.txt is as below(the header is required):
+
+    Chr start   end     paobe-name      probe   strand  hotspot1        hotspot2        sequence
+    chr7        55241714        55241743        EGFR18-1        probe1  -       55241708        55241708        GTGCGTTCGGCACGGTGTATAAGGTAAGGT
+
+
+ 
+============================================================================= 
+                                                                                
+ ###      ###    ########       ##     ##        ########        ########   
+  ##     ##     ##      ##      ##     ##       ##      ##      ##      ##  
+   ##   ##      ##      ##      #########       ##      ##      ##      ##  
+    ## ##       ##      ##             ##       ##      ##      ##      ##  
+     ##          ########   ##         ##   ##   ########   ##   ########   
+                                                                            
+=============================================================================
+Noteworthy changes in release 0.4.0.0 (February 26, 2018)
+-----------------------------------------------------
+ * To increase the accuracy of variant calling, we add the varscan pileup2indel step to indels-calling part. Details are shown below:
+
+     java -jar VarScan.v2.3.8.jar pileup2indel \
+         input.mpileup \
+         --min-coverage 50 \
+         --min-reads2 5 \
+         --min-avg-qual $qualAvg \
+         -min-var-freq 0 \
+         --min-freq-for-hom 0.00001 \
+         --p-value 0.8 \
+         --strand-filter 2 \
+         --output-vcf 1 > output_pileup.indel.vcf
+
+
+ * Change file format of indel_input.txt. Details is shown below:
+
+     old format:
+       7	140453133	140453136	TTCA	T	.	.	.	.	.	BRAF_V600-K601>E	.
+       7	55242464	55242479	AGGAATTAAGAGAAGC	A	.	.	.	.	.	EGFR_E746-A750del(1)	.
+       7	55242465	55242480	GGAATTAAGAGAAGCA	G	.	.	.	.	.	EGFR_E746-A750del(2)	.
+       7	55242465	55242483	GGAATTAAGAGAAGCAACA	G	.	.	.	.	.	EGFR_E746-T751delELREAT	.
+
+     current format:
+       7	140453133	140453136	T	-TCA	.	.	.	.	.	BRAF_V600-K601>E	.
+       7	55242464	55242479	A	-GGAATTAAGAGAAGC	.	.	.	.	.	EGFR_E746-A750del(1)	.
+       7	55242465	55242480	G	-GAATTAAGAGAAGCA	.	.	.	.	.	EGFR_E746-A750del(2)	.
+       7	55242465	55242483	G	-GAATTAAGAGAAGCAACA	.	.	.	.	.	EGFR_E746-T751delELREAT	.
